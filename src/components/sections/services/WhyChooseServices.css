@@ -1,70 +1,86 @@
 
 .why-services {
-  padding: 80px 0;
-  background: #f7fafa;
+  padding: 20px 0;
+  background: #ffffff;
 }
 
 .why-services__container {
-  width: min(100% - 64px, 1280px);
+  width: min(100% - 64px, 1200px);
   margin: 0 auto;
 }
 
-.why-services__label {
-  color: #a97820;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
+/* Heading */
+
+.why-services__heading {
+  max-width: 560px;
+  margin: 0 auto 48px;
+  text-align: center;
 }
 
-.why-services h2 {
-  max-width: 650px;
-  margin: 16px 0;
+.why-services__heading span {
+  color: #087f7a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.why-services__heading h2 {
+  margin: 12px 0;
   color: #045c59;
-  font-size: clamp(32px, 4vw, 44px);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
   line-height: 1.2;
 }
 
-.why-services__intro {
-  max-width: 650px;
-  margin-bottom: 40px;
-  color: #526665;
-  line-height: 1.8;
+.why-services__heading p {
+  margin: 0;
+  color: #687878;
+  font-size: 15px;
+  line-height: 1.7;
 }
+
+/* Grid */
 
 .why-services__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 32px;
 }
 
 .why-services__item {
-  padding: 24px 0;
-  border-top: 2px solid #d4af37;
+  padding: 8px 0;
 }
 
 .why-services__item svg {
   color: #087f7a;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .why-services__item h3 {
   margin: 0 0 10px;
-  color: #132b2a;
-  font-size: 18px;
+  color: #173332;
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .why-services__item p {
+  max-width: 250px;
   margin: 0;
-  color: #526665;
+  color: #687878;
   font-size: 14px;
   line-height: 1.7;
 }
 
+/* Tablet */
+
 @media (max-width: 900px) {
   .why-services__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 36px 28px;
   }
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .why-services {
@@ -75,8 +91,36 @@
     width: calc(100% - 40px);
   }
 
+  .why-services__heading {
+    margin-bottom: 36px;
+  }
+
+  .why-services__heading p {
+    font-size: 14px;
+  }
+
   .why-services__grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 28px;
+  }
+
+  .why-services__item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 14px;
+    padding: 0;
+  }
+
+  .why-services__item svg {
+    grid-row: span 2;
+    margin: 2px 0 0;
+  }
+
+  .why-services__item h3 {
+    margin-bottom: 5px;
+  }
+
+  .why-services__item p {
+    max-width: none;
   }
 }

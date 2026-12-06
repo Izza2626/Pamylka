@@ -1,3 +1,4 @@
+
 import {
   Crosshair,
   ShieldCheck,
@@ -5,6 +6,7 @@ import {
   RefreshCw,
   Handshake,
 } from "lucide-react";
+
 import "./CoreValues.css";
 
 const coreValues = [
@@ -52,8 +54,10 @@ function CoreValues() {
       aria-labelledby="core-values-title"
     >
       <div className="core-values__container">
+
+        {/* Section Heading */}
         <div className="core-values__header">
-          <div>
+          <div className="core-values__heading">
             <span className="core-values__eyebrow">
               WHAT GUIDES US
             </span>
@@ -64,11 +68,12 @@ function CoreValues() {
           </div>
 
           <p className="core-values__intro">
-            The principles behind every detail, decision, and
-            client relationship.
+            The principles behind every detail, decision,
+            and client relationship.
           </p>
         </div>
 
+        {/* Infographic Values */}
         <div className="core-values__grid">
           {coreValues.map((value) => {
             const Icon = value.icon;
@@ -84,22 +89,37 @@ function CoreValues() {
                   </span>
 
                   <span className="core-values__icon">
-                    <Icon size={22} strokeWidth={1.7} />
+                    <Icon
+                      size={25}
+                      strokeWidth={1.7}
+                    />
                   </span>
                 </div>
 
-                <h3>{value.title}</h3>
+                <div className="core-values__content">
+                  <h3>{value.title}</h3>
 
-                <p>{value.description}</p>
+                  <p>{value.description}</p>
+                </div>
 
                 <span
-                  className="core-values__line"
+                  className="core-values__indicator"
                   aria-hidden="true"
                 />
               </article>
             );
           })}
         </div>
+
+        {/* Closing Statement */}
+        <div className="core-values__footer">
+          <span className="core-values__footer-line" />
+          <p>
+            Built on principles. Delivered with precision.
+          </p>
+          <span className="core-values__footer-line" />
+        </div>
+
       </div>
     </section>
   );

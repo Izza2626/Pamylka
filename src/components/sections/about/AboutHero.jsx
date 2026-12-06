@@ -1,3 +1,4 @@
+
 import { ArrowRight, Crosshair } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -10,11 +11,13 @@ function AboutHero() {
       aria-labelledby="about-hero-title"
     >
       {/* =====================================================
-          BACKGROUND SYSTEM
+          BACKGROUND — MATCHING HOME HERO
           ===================================================== */}
 
       <div className="about-hero__background" aria-hidden="true">
         <div className="about-hero__grid" />
+
+        <div className="about-hero__background-glow" />
 
         <div className="about-hero__technical-lines">
           <span className="about-technical-line about-technical-line--one" />
@@ -24,6 +27,7 @@ function AboutHero() {
         </div>
       </div>
 
+      {/* Dark readability overlay */}
       <div className="about-hero__overlay" aria-hidden="true" />
 
       {/* =====================================================
@@ -31,7 +35,14 @@ function AboutHero() {
           ===================================================== */}
 
       <div className="about-hero__container">
+
+        {/* Left content */}
         <div className="about-hero__content">
+
+          <span className="about-hero__eyebrow">
+            <span className="about-hero__eyebrow-line" />
+            ABOUT PAMYLKA
+          </span>
 
           <h1 id="about-hero-title">
             Engineering Detailing
@@ -68,112 +79,64 @@ function AboutHero() {
             </Link>
 
           </div>
+
+          <div className="about-hero__bottom">
+            <span>DUBAI · UNITED ARAB EMIRATES</span>
+            <span className="about-hero__bottom-line" />
+            <span>ENGINEERING WITH PRECISION</span>
+          </div>
+
         </div>
 
-        {/* =====================================================
-            ENGINEERING VISUAL
-            ===================================================== */}
-
+        {/* Right image composition */}
         <div
           className="about-hero__visual"
-          aria-hidden="true"
+          aria-label="Construction engineering visuals"
         >
-          <div className="about-hero__drawing">
 
-            <div className="about-hero__drawing-grid" />
+          {/* Main image */}
+          <div className="about-hero__image about-hero__image--main">
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1000&q=85"
+              alt="Construction site and structural engineering work"
+            />
 
-            <div className="about-hero__drawing-frame">
+            <span className="about-hero__image-label">
+              STRUCTURAL ENGINEERING
+            </span>
+          </div>
 
-              <div className="about-hero__drawing-corner about-hero__drawing-corner--top-left" />
-              <div className="about-hero__drawing-corner about-hero__drawing-corner--top-right" />
-              <div className="about-hero__drawing-corner about-hero__drawing-corner--bottom-left" />
-              <div className="about-hero__drawing-corner about-hero__drawing-corner--bottom-right" />
+          {/* Upper right image */}
+          <div className="about-hero__image about-hero__image--top">
+            <img
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=85"
+              alt="Construction professionals working on site"
+            />
+          </div>
 
-              <div className="about-hero__structure">
+          {/* Lower image */}
+          <div className="about-hero__image about-hero__image--bottom">
+            <img
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=85"
+              alt="Architectural and engineering design work"
+            />
+          </div>
 
-                {/* Main structural beams */}
+          {/* Information card */}
+          <div className="about-hero__info-card">
 
-                <span className="about-hero__beam about-hero__beam--horizontal" />
-                <span className="about-hero__beam about-hero__beam--vertical-left" />
-                <span className="about-hero__beam about-hero__beam--vertical-right" />
+            <span className="about-hero__info-icon">
+              <Crosshair size={19} strokeWidth={1.6} />
+            </span>
 
-                {/* Horizontal technical lines */}
-
-                <span className="about-hero__technical-line about-hero__technical-line--one" />
-                <span className="about-hero__technical-line about-hero__technical-line--two" />
-                <span className="about-hero__technical-line about-hero__technical-line--three" />
-
-                {/* Rebar representation */}
-
-                <div className="about-hero__rebar-group">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-
-                {/* Structural nodes */}
-
-                <span className="about-hero__node about-hero__node--one" />
-                <span className="about-hero__node about-hero__node--two" />
-                <span className="about-hero__node about-hero__node--three" />
-                <span className="about-hero__node about-hero__node--four" />
-
-                {/* Dimensions */}
-
-                <div className="about-hero__dimension about-hero__dimension--horizontal">
-                  <span />
-                  <strong>2400</strong>
-                  <span />
-                </div>
-
-                <div className="about-hero__dimension about-hero__dimension--vertical">
-                  <span />
-                  <strong>1200</strong>
-                  <span />
-                </div>
-
-                {/* Crosshair */}
-
-                <div className="about-hero__crosshair">
-                  <Crosshair
-                    size={30}
-                    strokeWidth={1}
-                  />
-                </div>
-
-              </div>
-            </div>
-
-            {/* Technical labels */}
-
-            <div className="about-hero__label about-hero__label--top">
-              <span>TECHNICAL</span>
-              <strong>01</strong>
-            </div>
-
-            <div className="about-hero__label about-hero__label--bottom">
-              <span>PRECISION</span>
-              <strong>DETAILING</strong>
-            </div>
+            <span className="about-hero__info-text">
+              <strong>Built on Accuracy</strong>
+              <small>Clarity. Coordination. Confidence.</small>
+            </span>
 
           </div>
 
-          <div className="about-hero__gold-accent" />
         </div>
-      </div>
-
-      {/* =====================================================
-          BOTTOM INFORMATION BAR
-          ===================================================== */}
-
-      <div className="about-hero__bottom">
-
-        <span>
-          DUBAI · UNITED ARAB EMIRATES
-        </span>
-
       </div>
     </section>
   );

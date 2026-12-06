@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Mail,
@@ -18,13 +19,18 @@ function Footer() {
 
           {/* Company */}
           <div className="footer__company">
-            <Link to="/" className="footer__brand">
-              <span className="footer__brand-mark">P</span>
-
-              <span className="footer__brand-name">
-                PAMYLKA
-                <small>ENGINEERING SERVICES</small>
-              </span>
+            <Link
+              to="/"
+              className="footer__brand"
+              aria-label="PAMYLKA Engineering Services Home"
+            >
+              <img
+                src="/images/brand/pamylka-logo-horizontal-white.svg"
+                alt="PAMYLKA Engineering Services"
+                className="footer__logo"
+                width="230"
+                loading="lazy"
+              />
             </Link>
 
             <p className="footer__description">

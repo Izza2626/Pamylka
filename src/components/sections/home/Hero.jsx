@@ -182,9 +182,24 @@ function Hero() {
 
       {/* Background */}
       <div className="home-hero__background" aria-hidden="true">
+
         <div className="home-hero__grid" />
+
+        {/* Teal + Gold atmosphere */}
         <div className="home-hero__background-glow" />
+
+        {/* Outer technical line system */}
+        <div className="home-hero__technical-lines">
+          <span className="home-technical-line home-technical-line--one" />
+          <span className="home-technical-line home-technical-line--two" />
+          <span className="home-technical-line home-technical-line--three" />
+          <span className="home-technical-line home-technical-line--four" />
+        </div>
+
       </div>
+
+      {/* Dark readability overlay */}
+      <div className="home-hero__overlay" aria-hidden="true" />
 
       {/* Main container */}
       <div className="container home-hero__container">

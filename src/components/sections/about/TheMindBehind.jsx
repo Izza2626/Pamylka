@@ -1,5 +1,7 @@
 
-import { Target, Compass, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
 import "./TheMindBehind.css";
 
 function TheMindBehind() {
@@ -9,132 +11,95 @@ function TheMindBehind() {
       aria-labelledby="mind-behind-title"
     >
       <div className="mind-behind__container">
+
+        {/* Left: Founder Visual */}
         <div className="mind-behind__visual">
-          <div className="mind-behind__visual-card">
-            <div className="mind-behind__visual-top">
-              <span>THE THINKING BEHIND THE DETAIL</span>
-              <span className="mind-behind__visual-index">P / 03</span>
-            </div>
 
-            <div className="mind-behind__diagram">
-              <div className="mind-behind__circle mind-behind__circle--outer" />
-              <div className="mind-behind__circle mind-behind__circle--middle" />
-              <div className="mind-behind__circle mind-behind__circle--inner" />
+          {/* Yusuf */}
+          <div className="mind-behind__founder mind-behind__founder--yusuf">
+            <img
+              src="/images/team/yusuf.jpg"
+              alt="Yusuf, founder of PAMYLKA"
+              className="mind-behind__founder-image"
+              loading="lazy"
+            />
 
-              <div className="mind-behind__cross mind-behind__cross--horizontal" />
-              <div className="mind-behind__cross mind-behind__cross--vertical" />
-
-              <div className="mind-behind__center">
-                <span className="mind-behind__center-mark">P</span>
-                <span className="mind-behind__center-label">
-                  ENGINEERING
-                </span>
-              </div>
-
-              <span className="mind-behind__diagram-label mind-behind__diagram-label--top">
-                PRECISION
+            <div className="mind-behind__founder-overlay">
+              <span className="mind-behind__founder-role">
+                FOUNDER
               </span>
-
-              <span className="mind-behind__diagram-label mind-behind__diagram-label--right">
-                CLARITY
-              </span>
-
-              <span className="mind-behind__diagram-label mind-behind__diagram-label--bottom">
-                PURPOSE
-              </span>
-
-              <span className="mind-behind__diagram-label mind-behind__diagram-label--left">
-                DETAIL
-              </span>
-
-              <span className="mind-behind__diagram-dot mind-behind__diagram-dot--one" />
-              <span className="mind-behind__diagram-dot mind-behind__diagram-dot--two" />
-              <span className="mind-behind__diagram-dot mind-behind__diagram-dot--three" />
-            </div>
-
-            <div className="mind-behind__visual-bottom">
-              <span>BUILT ON TECHNICAL RIGOR</span>
-              <span className="mind-behind__gold-line" />
+              <h3>Yusuf</h3>
             </div>
           </div>
 
-          <div
-            className="mind-behind__accent"
-            aria-hidden="true"
-          />
+          {/* Amol */}
+          <div className="mind-behind__founder mind-behind__founder--amol">
+            <img
+              src="/images/team/amol.jpg"
+              alt="Amol, founder of PAMYLKA"
+              className="mind-behind__founder-image"
+              loading="lazy"
+            />
+
+            <div className="mind-behind__founder-overlay">
+              <span className="mind-behind__founder-role">
+                FOUNDER
+              </span>
+              <h3>Amol</h3>
+            </div>
+          </div>
+
+          {/* Bottom Foundation Tag */}
+          <div className="mind-behind__bottom-tag">
+            <span className="mind-behind__bottom-label">
+              OUR FOUNDATION
+            </span>
+
+            <div className="mind-behind__bottom-words">
+              <span>Precision</span>
+              <span>Trust</span>
+              <span>Progress</span>
+            </div>
+          </div>
+
         </div>
 
+        {/* Right: Section Content */}
         <div className="mind-behind__content">
+
           <span className="mind-behind__eyebrow">
-            <span />
             THE MIND BEHIND PAMYLKA
           </span>
 
-          <h2 id="mind-behind-title" className="mind-behind__title">
-            A Vision Driven
+          <h2 id="mind-behind-title">
+            Two minds.
             <br />
-            by <span>Precision.</span>
+            <span>One vision.</span>
           </h2>
 
           <p className="mind-behind__intro">
-            Every detail begins with a clear understanding of the
-            challenge it needs to solve.
+            Behind PAMYLKA are two founders united by a shared
+            vision to bring greater precision, clarity and
+            reliability to engineering detailing.
           </p>
 
           <p className="mind-behind__description">
-            Founded by Mohamed Yusuf, PAMYLKA was born from years of
-            personal exposure to civil engineering, industry insights,
-            and a clear vision to solve recurring challenges in
-            reinforcement detailing.
+            With a commitment to technical excellence and a
+            forward-thinking approach, Yusuf and Amol aim to
+            support modern construction through dependable
+            engineering solutions and coordinated workflows.
           </p>
 
-          <p className="mind-behind__description">
-            With a sharp eye for detail and a deep understanding of
-            construction workflows, Mohamed leads the company with a
-            commitment to engineering accuracy, service excellence,
-            and digital adaptability.
-          </p>
+          <Link
+            to="/services"
+            className="mind-behind__button"
+          >
+            EXPLORE SERVICES
+            <ArrowUpRight size={17} />
+          </Link>
 
-          <div className="mind-behind__focus">
-            <div className="mind-behind__focus-icon">
-              <Target size={21} strokeWidth={1.7} />
-            </div>
-
-            <div>
-              <h3>Accuracy in Every Detail</h3>
-              <p>
-                A commitment to precise, dependable reinforcement
-                detailing.
-              </p>
-            </div>
-
-            <ArrowUpRight
-              className="mind-behind__focus-arrow"
-              size={19}
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="mind-behind__focus">
-            <div className="mind-behind__focus-icon">
-              <Compass size={21} strokeWidth={1.7} />
-            </div>
-
-            <div>
-              <h3>A Forward-Thinking Approach</h3>
-              <p>
-                Adapting to evolving construction workflows and
-                digital practices.
-              </p>
-            </div>
-
-            <ArrowUpRight
-              className="mind-behind__focus-arrow"
-              size={19}
-              aria-hidden="true"
-            />
-          </div>
         </div>
+
       </div>
     </section>
   );

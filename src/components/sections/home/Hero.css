@@ -10,14 +10,19 @@
   max-height: 760px;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(
-    120deg,
-    #032f2e 0%,
-    #045c59 55%,
-    #087f7a 100%
-  );
+
+  /* Same background gradient as About Hero */
+  background:
+    linear-gradient(
+      135deg,
+      #032f2e 0%,
+      #045c59 52%,
+      #087f7a 100%
+    );
+
   color: var(--color-white);
 }
+
 
 /* =========================================================
    BACKGROUND
@@ -26,40 +31,145 @@
 .home-hero__background {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -3;
   overflow: hidden;
 }
+
+/* Teal + Gold atmosphere */
+
+.home-hero__background-glow {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 76% 42%,
+      rgba(22, 166, 160, 0.22),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 24% 80%,
+      rgba(212, 175, 55, 0.08),
+      transparent 30%
+    );
+}
+
+
+/* =========================================================
+   TECHNICAL GRID
+   ========================================================= */
 
 .home-hero__grid {
   position: absolute;
   inset: 0;
-  opacity: 0.1;
+
+  opacity: 0.14;
+
   background-image:
-    linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
-  background-size: 65px 65px;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 45%,
-    black
-  );
+    linear-gradient(
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px
+    );
+
+  background-size: 72px 72px;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 10%,
+      black 55%,
+      black 100%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 10%,
+      black 55%,
+      black 100%
+    );
 }
 
-.home-hero__background-glow {
+
+/* =========================================================
+   OUTER TECHNICAL LINE SYSTEM
+   ========================================================= */
+
+.home-hero__technical-lines {
   position: absolute;
-  width: 650px;
-  height: 650px;
-  right: 2%;
-  top: 50%;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(22,166,160,.17),
-    transparent 68%
-  );
+  inset: 0;
+  opacity: 0.22;
 }
+
+.home-technical-line {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(240, 212, 119, 0.35);
+}
+
+.home-technical-line--one {
+  width: 520px;
+  height: 330px;
+  right: 6%;
+  top: 8%;
+  transform: rotate(-17deg);
+}
+
+.home-technical-line--two {
+  width: 390px;
+  height: 240px;
+  right: 17%;
+  top: 25%;
+  transform: rotate(16deg);
+}
+
+.home-technical-line--three {
+  width: 500px;
+  height: 1px;
+  right: -1%;
+  top: 58%;
+  transform: rotate(-12deg);
+}
+
+.home-technical-line--four {
+  width: 400px;
+  height: 1px;
+  right: 6%;
+  top: 74%;
+  transform: rotate(13deg);
+}
+
+
+/* =========================================================
+   DARK OVERLAY
+   ========================================================= */
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 31, 30, 0.96) 0%,
+      rgba(3, 31, 30, 0.88) 30%,
+      rgba(3, 31, 30, 0.54) 58%,
+      rgba(3, 31, 30, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 31, 30, 0.08) 0%,
+      rgba(3, 31, 30, 0.20) 65%,
+      rgba(3, 31, 30, 0.62) 100%
+    );
+}
+
 
 /* =========================================================
    MAIN CONTAINER
@@ -75,6 +185,7 @@
   padding-top: 40px;
   padding-bottom: 65px;
 }
+
 
 /* =========================================================
    LEFT CONTENT
@@ -146,6 +257,7 @@
   color: var(--color-white);
 }
 
+
 /* =========================================================
    RIGHT VISUAL
    ========================================================= */
@@ -177,7 +289,10 @@
   z-index: -1;
 }
 
-/* Main orbit */
+
+/* =========================================================
+   MAIN ORBIT
+   ========================================================= */
 
 .hero-visual__orbit {
   position: absolute;
@@ -207,7 +322,10 @@
   box-shadow: 0 0 18px rgba(212,175,55,.65);
 }
 
-/* Secondary orbit */
+
+/* =========================================================
+   SECONDARY ORBIT
+   ========================================================= */
 
 .hero-visual__small-orbit {
   position: absolute;
@@ -218,7 +336,10 @@
   transform: rotate(20deg);
 }
 
-/* Main circular visual */
+
+/* =========================================================
+   MAIN CIRCULAR VISUAL
+   ========================================================= */
 
 .hero-visual__main {
   position: relative;
@@ -251,7 +372,10 @@
   pointer-events: none;
 }
 
-/* Circular image container */
+
+/* =========================================================
+   CIRCULAR IMAGE CONTAINER
+   ========================================================= */
 
 .hero-visual__main-inner {
   position: relative;
@@ -267,6 +391,7 @@
   box-shadow: 0 15px 45px rgba(0,0,0,.2);
 }
 
+
 /* Unsplash image */
 
 .hero-visual__image {
@@ -279,6 +404,7 @@
   display: block;
 }
 
+
 /* Image overlay */
 
 .hero-visual__image-overlay {
@@ -290,6 +416,7 @@
     rgba(3,47,46,.75) 100%
   );
 }
+
 
 /* Image caption */
 
@@ -315,6 +442,7 @@
   border-radius: 50%;
   background: var(--color-gold);
 }
+
 
 /* =========================================================
    FLOATING CARDS
@@ -367,6 +495,7 @@
   bottom: 45px;
   animation-delay: 1.2s;
 }
+
 
 /* =========================================================
    CAROUSEL CONTROLS
@@ -423,6 +552,7 @@
   background: var(--color-gold);
 }
 
+
 /* =========================================================
    ANIMATIONS
    ========================================================= */
@@ -448,6 +578,7 @@
     transform: translateY(-9px);
   }
 }
+
 
 /* =========================================================
    TABLET
@@ -479,6 +610,7 @@
   }
 }
 
+
 /* =========================================================
    MOBILE
    ========================================================= */
@@ -488,6 +620,27 @@
     height: auto;
     min-height: 950px;
     max-height: none;
+  }
+
+  /* Match About Hero mobile background */
+
+  .home-hero__grid {
+    background-size: 48px 48px;
+    opacity: 0.10;
+  }
+
+  .home-hero__technical-lines {
+    opacity: 0.12;
+  }
+
+  .home-hero__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 31, 30, 0.35) 0%,
+        rgba(3, 31, 30, 0.70) 45%,
+        rgba(3, 31, 30, 0.96) 100%
+      );
   }
 
   .home-hero__container {
@@ -553,7 +706,10 @@
   }
 }
 
-/* Small mobile */
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
 
 @media (max-width: 479px) {
   .home-hero {
@@ -581,7 +737,10 @@
   }
 }
 
-/* Reduced motion accessibility */
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero__content,

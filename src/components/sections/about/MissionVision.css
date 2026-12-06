@@ -1,185 +1,241 @@
+
+/* =========================================
+   MISSION & VISION
+   PAMYLKA BRAND COLOURS
+   Mission: Silver
+   Vision: Primary Teal
+========================================= */
+
 .mission-vision {
-  padding: 54px 32px;
-  background: #F7FAFA;
-}
-
-.mission-vision__container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.mission-vision__heading {
-  margin-bottom: 30px;
-}
-
-.mission-vision__eyebrow {
-  display: inline-block;
-  margin-bottom: 9px;
-  color: #087F7A;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.mission-vision__heading h2 {
-  margin: 0;
-  color: #132B2A;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -1.1px;
-}
-
-.mission-vision__heading h2 span {
-  color: #087F7A;
-}
-
-.mission-vision__heading > p {
-  margin: 9px 0 0;
-  color: #526665;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.mission-vision__content {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid #DCE8E7;
-  border-bottom: 1px solid #DCE8E7;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.mission-vision__item {
-  min-width: 0;
-  padding: 25px 36px 25px 0;
-}
+/* =========================================
+   PANEL STRUCTURE
+========================================= */
 
-.mission-vision__item--vision {
-  padding-right: 0;
-  padding-left: 36px;
-  border-left: 1px solid #DCE8E7;
-}
-
-.mission-vision__item-top {
+.mission-vision__panel {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 13px;
+  min-width: 0;
+  min-height: 270px;
+  padding: 40px 9%;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
 }
 
-.mission-vision__number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border: 1px solid rgba(8, 127, 122, 0.25);
-  border-radius: 50%;
-  color: #087F7A;
-  font-family: "Manrope", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+.mission-vision__background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.7s ease;
 }
 
-.mission-vision__item--vision .mission-vision__number {
-  border-color: rgba(169, 120, 32, 0.4);
-  color: #A97820;
-}
+/* Mission Background */
 
-.mission-vision__label {
-  color: #526665;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-}
-
-.mission-vision__item h3 {
-  margin: 0 0 9px;
-  color: #132B2A;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(19px, 2vw, 24px);
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.4px;
-}
-
-.mission-vision__item > p {
-  max-width: 500px;
-  margin: 0;
-  color: #526665;
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-.mission-vision__accent {
-  width: 100%;
-  height: 3px;
-  margin-top: 0;
-  border-radius: 0 0 2px 2px;
-  background: linear-gradient(
-    90deg,
-    #045C59 0%,
-    #087F7A 55%,
-    #16A6A0 78%,
-    #D4AF37 100%
+.mission-vision__panel--mission
+.mission-vision__background {
+  background-image: url(
+    "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=85"
   );
 }
 
-@media (min-width: 1440px) {
-  .mission-vision {
-    padding-right: 40px;
-    padding-left: 40px;
-  }
+/* Vision Background */
+
+.mission-vision__panel--vision
+.mission-vision__background {
+  background-image: url(
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=85"
+  );
 }
 
-@media (max-width: 767px) {
-  .mission-vision {
-    padding: 42px 24px;
-  }
+/* Background Hover */
 
-  .mission-vision__heading {
-    margin-bottom: 22px;
+.mission-vision__panel:hover
+.mission-vision__background {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   MISSION - SILVER THEME
+========================================= */
+
+.mission-vision__panel--mission
+.mission-vision__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(76, 91, 99, 0.94) 0%,
+    rgba(135, 148, 154, 0.88) 100%
+  );
+}
+
+/* =========================================
+   VISION - PRIMARY TEAL THEME
+========================================= */
+
+.mission-vision__panel--vision
+.mission-vision__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(4, 92, 89, 0.94) 0%,
+    rgba(8, 127, 122, 0.87) 100%
+  );
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.mission-vision__content {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  color: #ffffff;
+}
+
+.mission-vision__content h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  text-transform: capitalize;
+}
+
+/* =========================================
+   ACCENT LINE
+========================================= */
+
+/* Mission - Deep Teal */
+
+.mission-vision__line {
+  display: block;
+  width: 65px;
+  height: 4px;
+  margin: 15px 0 20px;
+  border-radius: 2px;
+  background: #045C59;
+}
+
+/* Vision - Silver */
+
+.mission-vision__panel--vision
+.mission-vision__line {
+  background: #C5D0D4;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.mission-vision__content p {
+  max-width: 500px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+  .mission-vision__panel {
+    min-height: 260px;
+    padding: 35px 7%;
   }
 
   .mission-vision__content {
+    max-width: 480px;
+  }
+
+  .mission-vision__content p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .mission-vision {
     grid-template-columns: 1fr;
   }
 
-  .mission-vision__item {
-    padding: 22px 0;
+  .mission-vision__panel {
+    min-height: 235px;
+    padding: 35px;
   }
 
-  .mission-vision__item--vision {
-    padding: 22px 0;
-    border-top: 1px solid #DCE8E7;
-    border-left: none;
+  .mission-vision__content {
+    max-width: 600px;
   }
 
-  .mission-vision__item > p {
+  .mission-vision__content h2 {
+    font-size: 28px;
+  }
+
+  .mission-vision__content p {
     font-size: 14px;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 479px) {
+  .mission-vision__panel {
+    min-height: 225px;
+    padding: 30px 22px;
+  }
+
+  .mission-vision__content h2 {
+    font-size: 25px;
+  }
+
+  .mission-vision__line {
+    width: 55px;
+    height: 4px;
+    margin: 12px 0 16px;
+  }
+
+  .mission-vision__content p {
+    font-size: 13px;
     line-height: 1.7;
   }
 }
 
-@media (max-width: 479px) {
-  .mission-vision {
-    padding: 36px 16px;
-  }
-
-  .mission-vision__heading h2 {
-    font-size: 28px;
-    letter-spacing: -0.7px;
-  }
-
-  .mission-vision__item h3 {
-    font-size: 20px;
-  }
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .mission-vision * {
-    scroll-behavior: auto;
+  .mission-vision__background {
+    transition: none;
   }
 }
