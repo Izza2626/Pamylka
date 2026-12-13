@@ -42,7 +42,7 @@ function App() {
             element={<ServiceDetail />}
           />
 
-          <Route path="/projects" element={<Projects />} />
+          {/* <Route path="/projects" element={<Projects />} /> */}
           <Route path="/industries" element={<Industries />} />
           <Route path="/contact" element={<Contact />} />
 

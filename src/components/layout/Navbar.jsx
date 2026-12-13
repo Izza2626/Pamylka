@@ -92,9 +92,9 @@ function Navbar() {
             Services
           </NavLink>
 
-          <NavLink to="/projects" className={navLinkClass}>
+          {/* <NavLink to="/projects" className={navLinkClass}>
             Projects
-          </NavLink>
+          </NavLink> */}
 
           <NavLink to="/industries" className={navLinkClass}>
             Industries
@@ -170,13 +170,13 @@ function Navbar() {
               Services
             </NavLink>
 
-            <NavLink
+            {/* <NavLink
               to="/projects"
               className={mobileLinkClass}
               onClick={closeMobileMenu}
             >
               Projects
-            </NavLink>
+            </NavLink> */}
 
             <NavLink
               to="/industries"

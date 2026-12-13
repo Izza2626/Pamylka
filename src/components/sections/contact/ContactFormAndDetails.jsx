@@ -269,7 +269,7 @@ function ContactFormAndDetails() {
                   </span>
 
                   <span className="contact-info__value">
-                    Add official company email
+                    admin@pamylkaengineeringservices.com
                   </span>
                 </div>
               </div>
@@ -285,7 +285,7 @@ function ContactFormAndDetails() {
                   </span>
 
                   <span className="contact-info__value">
-                    Add official contact number
+                    +91 9629898927
                   </span>
                 </div>
               </div>

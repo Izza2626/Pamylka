@@ -1,35 +1,217 @@
 
+/* =========================================================
+   FOOTER
+   PAMYLKA ENGINEERING SERVICES
+
+   Background:
+   Matching About Hero
+   ========================================================= */
+
+
+/* =========================================================
+   FOOTER BASE
+   ========================================================= */
+
 .footer {
   position: relative;
-  overflow: hidden;
+  width: 100%;
 
-  background:
-    linear-gradient(
-      135deg,
-      #032f2e 0%,
-      #045c59 52%,
-      #087f7a 100%
-    );
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    #032f2e 0%,
+    #045c59 52%,
+    #087f7a 100%
+  );
+
   color: var(--color-white);
 }
 
-/* =========================================
-   MAIN FOOTER
-========================================= */
+
+/* =========================================================
+   BACKGROUND ATMOSPHERE
+   ========================================================= */
+
+.footer__background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  overflow: hidden;
+}
+
+
+/* Teal + Gold atmosphere */
+
+.footer__background-glow {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 76% 42%,
+      rgba(22, 166, 160, 0.22),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 24% 80%,
+      rgba(212, 175, 55, 0.08),
+      transparent 30%
+    );
+}
+
+
+/* =========================================================
+   TECHNICAL GRID
+   ========================================================= */
+
+.footer__grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.14;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px
+    );
+
+  background-size: 72px 72px;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 10%,
+      black 55%,
+      black 100%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 10%,
+      black 55%,
+      black 100%
+    );
+}
+
+
+/* =========================================================
+   TECHNICAL LINES
+   ========================================================= */
+
+.footer__technical-lines {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.22;
+}
+
+.footer__technical-line {
+  position: absolute;
+  display: block;
+
+  border: 1px solid rgba(240, 212, 119, 0.35);
+}
+
+.footer__technical-line--one {
+  width: 520px;
+  height: 330px;
+
+  right: 6%;
+  top: 8%;
+
+  transform: rotate(-17deg);
+}
+
+.footer__technical-line--two {
+  width: 390px;
+  height: 240px;
+
+  right: 17%;
+  top: 25%;
+
+  transform: rotate(16deg);
+}
+
+.footer__technical-line--three {
+  width: 500px;
+  height: 1px;
+
+  right: -1%;
+  top: 58%;
+
+  transform: rotate(-12deg);
+}
+
+.footer__technical-line--four {
+  width: 400px;
+  height: 1px;
+
+  right: 6%;
+  top: 74%;
+
+  transform: rotate(13deg);
+}
+
+
+/* =========================================================
+   DARK READABILITY OVERLAY
+   ========================================================= */
+
+.footer__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 31, 30, 0.40) 0%,
+      rgba(3, 31, 30, 0.20) 55%,
+      rgba(3, 31, 30, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 31, 30, 0.08) 0%,
+      rgba(3, 31, 30, 0.20) 65%,
+      rgba(3, 31, 30, 0.62) 100%
+    );
+}
+
+
+/* =========================================================
+   MAIN FOOTER CONTENT
+   ========================================================= */
 
 .footer__main {
   position: relative;
+  z-index: 1;
+
   padding: 80px 0 64px;
 }
 
 .footer__container {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 
-  width: min(1280px, calc(100% - 64px));
+  width: min(
+    var(--container-max-width),
+    calc(100% - 64px)
+  );
+
   margin: 0 auto;
 
   display: grid;
+
   grid-template-columns:
     minmax(280px, 1.5fr)
     repeat(3, minmax(150px, 1fr));
@@ -37,50 +219,10 @@
   gap: 56px;
 }
 
-/* =========================================
-   SUBTLE TECHNICAL BACKGROUND
-========================================= */
 
-.footer__main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background-image:
-    linear-gradient(
-      rgba(22, 166, 160, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(22, 166, 160, 0.045) 1px,
-      transparent 1px
-    );
-
-  background-size: 48px 48px;
-
-  pointer-events: none;
-}
-
-.footer__main::after {
-  content: "";
-
-  position: absolute;
-  width: 360px;
-  height: 360px;
-
-  right: -180px;
-  top: -180px;
-
-  border: 1px solid rgba(212, 175, 55, 0.12);
-  border-radius: 50%;
-
-  pointer-events: none;
-}
-
-/* =========================================
-   COMPANY
-========================================= */
+/* =========================================================
+   COMPANY INFORMATION
+   ========================================================= */
 
 .footer__company {
   max-width: 390px;
@@ -90,7 +232,6 @@
   display: inline-flex;
   align-items: center;
 
-  color: var(--color-white);
   text-decoration: none;
 }
 
@@ -108,7 +249,7 @@
 .footer__description {
   max-width: 370px;
 
-  margin: 24px 0 24px;
+  margin: 24px 0;
 
   color: rgba(255, 255, 255, 0.68);
 
@@ -116,21 +257,25 @@
   line-height: 1.75;
 }
 
+
+/* CTA */
+
 .footer__cta {
   display: inline-flex;
   align-items: center;
+
   gap: 8px;
 
   color: var(--color-gold-light);
 
   font-size: 14px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 
   text-decoration: none;
 
   transition:
-    color 180ms ease,
-    gap 180ms ease;
+    color var(--transition-fast),
+    gap var(--transition-fast);
 }
 
 .footer__cta:hover {
@@ -138,9 +283,10 @@
   gap: 11px;
 }
 
-/* =========================================
+
+/* =========================================================
    FOOTER COLUMNS
-========================================= */
+   ========================================================= */
 
 .footer__heading {
   position: relative;
@@ -152,7 +298,7 @@
 
   font-family: var(--font-heading);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .footer__heading::after {
@@ -168,9 +314,13 @@
   background: var(--color-gold);
 }
 
+
+/* Links */
+
 .footer__links {
   display: flex;
   flex-direction: column;
+
   gap: 12px;
 }
 
@@ -185,8 +335,8 @@
   text-decoration: none;
 
   transition:
-    color 180ms ease,
-    transform 180ms ease;
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .footer__links a:hover {
@@ -194,19 +344,22 @@
   transform: translateX(3px);
 }
 
-/* =========================================
-   CONTACT
-========================================= */
+
+/* =========================================================
+   CONTACT INFORMATION
+   ========================================================= */
 
 .footer__contact-list {
   display: flex;
   flex-direction: column;
+
   gap: 16px;
 }
 
 .footer__contact-item {
   display: flex;
   align-items: flex-start;
+
   gap: 10px;
 
   color: rgba(255, 255, 255, 0.62);
@@ -216,7 +369,7 @@
 
   text-decoration: none;
 
-  transition: color 180ms ease;
+  transition: color var(--transition-fast);
 }
 
 .footer__contact-item svg {
@@ -231,19 +384,24 @@
   color: var(--color-white);
 }
 
-/* =========================================
-   BOTTOM BAR
-========================================= */
+
+/* =========================================================
+   BOTTOM FOOTER
+   ========================================================= */
 
 .footer__bottom {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .footer__bottom-container {
-  width: min(1280px, calc(100% - 64px));
+  width: min(
+    var(--container-max-width),
+    calc(100% - 64px)
+  );
+
   min-height: 72px;
 
   margin: 0 auto;
@@ -264,9 +422,13 @@
   line-height: 1.5;
 }
 
+
+/* Legal links */
+
 .footer__legal {
   display: flex;
   align-items: center;
+
   gap: 24px;
 }
 
@@ -277,26 +439,29 @@
 
   text-decoration: none;
 
-  transition: color 180ms ease;
+  transition: color var(--transition-fast);
 }
 
 .footer__legal a:hover {
   color: var(--color-gold-light);
 }
 
-/* =========================================
+
+/* =========================================================
    TABLET
-========================================= */
+   ========================================================= */
 
 @media (max-width: 1023px) {
+
   .footer__main {
     padding: 72px 0 56px;
   }
 
   .footer__container {
-    width: min(100% - 48px, 900px);
+    width: calc(100% - 48px);
 
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
 
     gap: 48px 40px;
   }
@@ -306,15 +471,17 @@
   }
 
   .footer__bottom-container {
-    width: min(100% - 48px, 900px);
+    width: calc(100% - 48px);
   }
 }
 
-/* =========================================
+
+/* =========================================================
    MOBILE
-========================================= */
+   ========================================================= */
 
 @media (max-width: 767px) {
+
   .footer__main {
     padding: 64px 0 48px;
   }
@@ -335,6 +502,24 @@
     max-width: 100%;
   }
 
+  .footer__grid {
+    background-size: 48px 48px;
+    opacity: 0.10;
+  }
+
+  .footer__technical-lines {
+    opacity: 0.12;
+  }
+
+  .footer__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 31, 30, 0.35) 0%,
+      rgba(3, 31, 30, 0.70) 45%,
+      rgba(3, 31, 30, 0.96) 100%
+    );
+  }
+
   .footer__bottom-container {
     width: calc(100% - 40px);
 
@@ -350,15 +535,18 @@
 
   .footer__legal {
     flex-wrap: wrap;
+
     gap: 12px 20px;
   }
 }
 
-/* =========================================
+
+/* =========================================================
    SMALL MOBILE
-========================================= */
+   ========================================================= */
 
 @media (max-width: 479px) {
+
   .footer__main {
     padding: 56px 0 44px;
   }
@@ -369,11 +557,13 @@
   }
 }
 
-/* =========================================
+
+/* =========================================================
    REDUCED MOTION
-========================================= */
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .footer__cta,
   .footer__links a,
   .footer__contact-item,

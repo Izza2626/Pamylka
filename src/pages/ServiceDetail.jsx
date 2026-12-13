@@ -1,10 +1,12 @@
+
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
-  ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
+  MoveUpRight,
 } from "lucide-react";
 
 import servicesData from "../data/servicesData";
@@ -16,89 +18,26 @@ import {
 
 import "./ServiceDetail.css";
 
-/* =====================================================
-   TECHNICAL DRAWING FALLBACK
-===================================================== */
+const capabilityImages = [
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=85",
+  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=85",
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=85",
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=85",
+  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=600&q=85",
+];
 
-function TechnicalDrawing() {
-  return (
-    <div
-      className="sd-drawing"
-      role="img"
-      aria-label="Illustrative technical drawing showing a reinforced concrete section and reinforcement layout. This is a decorative concept visual, not a construction drawing."
-    >
-      <div className="sd-drawing__topline">
-        <span>PAMYLKA ENGINEERING</span>
-        <span>TECHNICAL DETAIL</span>
-      </div>
-
-      <div className="sd-drawing__canvas">
-        <div className="sd-drawing__grid" />
-
-        <div className="sd-drawing__dimension sd-drawing__dimension--top">
-          <span>SECTION A—A</span>
-        </div>
-
-        <div className="sd-drawing__slab">
-          <div className="sd-drawing__rebar sd-drawing__rebar--horizontal" />
-          <div className="sd-drawing__rebar sd-drawing__rebar--vertical" />
-          <div className="sd-drawing__core" />
-        </div>
-
-        <div className="sd-drawing__dimension sd-drawing__dimension--left">
-          <span>STRUCTURAL DETAIL</span>
-        </div>
-
-        <div className="sd-drawing__callout sd-drawing__callout--one">
-          <span className="sd-drawing__callout-dot" />
-          <span>BAR LAYOUT</span>
-        </div>
-
-        <div className="sd-drawing__callout sd-drawing__callout--two">
-          <span className="sd-drawing__callout-dot" />
-          <span>SECTION DETAIL</span>
-        </div>
-
-        <div className="sd-drawing__section-marker">
-          <span>A</span>
-          <i />
-          <span>A</span>
-        </div>
-      </div>
-
-      <div className="sd-drawing__footer">
-        <div>
-          <span className="sd-drawing__label">DRAWING TYPE</span>
-          <strong>ENGINEERING DETAIL</strong>
-        </div>
-
-        <div>
-          <span className="sd-drawing__label">REFERENCE</span>
-          <strong>ILLUSTRATIVE ONLY</strong>
-        </div>
-
-        <span className="sd-drawing__accent" />
-      </div>
-    </div>
-  );
-}
-
-/* =====================================================
-   SERVICE DETAIL
-===================================================== */
+const fallbackImage =
+  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=90";
 
 function ServiceDetail() {
   const { slug } = useParams();
 
-  // Match route slug with servicesData.
   const service = servicesData.find((item) => item.slug === slug);
 
-  // Redirect invalid service URLs.
   if (!service) {
     return <Navigate to="/services" replace />;
   }
 
-  // Preserve the original SEO lookup signature.
   const serviceSeo = getServiceSeo(service.slug);
 
   const canonicalUrl = getCanonicalUrl(
@@ -111,21 +50,25 @@ function ServiceDetail() {
   const seoDescription =
     serviceSeo?.description || service.description;
 
-  const relatedServices = servicesData
-    .filter((item) => item.slug !== service.slug)
-    .slice(0, 3);
-
   const deliverables = service.deliverables || [];
   const benefits = service.benefits || [];
+
+  const capabilityItems = benefits.length
+    ? benefits.slice(0, 5).map((benefit) => ({
+        title: benefit.title,
+        text: benefit.text,
+      }))
+    : deliverables.slice(0, 5).map((item) => ({
+        title: item,
+        text: service.description,
+      }));
 
   return (
     <>
       <Helmet>
         <title>{seoTitle}</title>
-
         <meta name="description" content={seoDescription} />
         <meta name="robots" content="index, follow" />
-
         <link rel="canonical" href={canonicalUrl} />
 
         <meta property="og:type" content="website" />
@@ -142,399 +85,204 @@ function ServiceDetail() {
 
       <main className="service-detail">
 
-        {/* =================================================
-            HERO
-        ================================================= */}
+        {/* =====================================
+            FULL WIDTH HERO
+        ===================================== */}
 
-        <section className="sd-hero" aria-labelledby="sd-hero-title">
-          <div className="sd-container">
+        <section className="sd-hero">
+          <img
+            className="sd-hero__image"
+            src={service.image || fallbackImage}
+            alt={`${service.title} engineering service`}
+            fetchPriority="high"
+            onError={(event) => {
+              event.currentTarget.src = fallbackImage;
+            }}
+          />
 
-            <nav className="sd-breadcrumb" aria-label="Breadcrumb">
-              <Link to="/">Home</Link>
-              <span>/</span>
-              <Link to="/services">Services</Link>
-              <span>/</span>
-              <span aria-current="page">{service.title}</span>
-            </nav>
+          <div className="sd-hero__overlay" />
 
-            <div className="sd-hero__grid">
+          <div className="sd-hero__content">
+            <Link className="sd-hero__back" to="/services">
+              <ArrowLeft size={15} />
+              All Services
+            </Link>
 
-              <div className="sd-hero__content">
-                <p className="sd-eyebrow">
-                  <span />
-                  SERVICE {service.number}
-                </p>
+            <div className="sd-hero__heading">
+              <span className="sd-hero__eyebrow">
+                PAMYLKA ENGINEERING SERVICES
+              </span>
 
-                <h1 id="sd-hero-title">{service.title}</h1>
+              <h1>{service.title}</h1>
 
-                <p className="sd-hero__subtitle">
-                  {service.subtitle}
-                </p>
+              {service.subtitle && (
+                <p>{service.subtitle}</p>
+              )}
+            </div>
 
-                <p className="sd-hero__description">
-                  {service.description}
-                </p>
-
-                <div className="sd-hero__actions">
-                  <Link
-                    className="sd-button"
-                    to="/contact"
-                  >
-                    Discuss Your Project
-                    <ArrowUpRight size={18} />
-                  </Link>
-
-                  <a className="sd-text-link" href="#sd-scope">
-                    Explore the service
-                    <ArrowDown size={16} />
-                  </a>
-                </div>
-
-                <div className="sd-hero__note">
-                  <span />
-                  <p>
-                    Our scope and deliverables are defined according
-                    to your project requirements.
-                  </p>
-                </div>
-              </div>
-
-              <div className="sd-hero__visual">
-                {service.image ? (
-                  <img
-                    src={service.image}
-                    alt={`${service.title} engineering service`}
-                    loading="eager"
-                    fetchPriority="high"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                      event.currentTarget.nextElementSibling?.classList.add(
-                        "sd-hero__fallback--visible"
-                      );
-                    }}
-                  />
-                ) : null}
-
-                <div
-                  className={`sd-hero__fallback ${
-                    service.image ? "" : "sd-hero__fallback--visible"
-                  }`}
-                >
-                  <TechnicalDrawing />
-                </div>
-
-                <div className="sd-hero__visual-caption">
-                  <span>0{service.number}</span>
-                  <div>
-                    <strong>{service.title}</strong>
-                    <small>PAMYLKA ENGINEERING SERVICES</small>
-                  </div>
-                  <ArrowUpRight size={20} />
-                </div>
-              </div>
-
+            <div className="sd-hero__bottom">
+              <span>PRECISION IN EVERY DETAIL</span>
+              <span>DUBAI · UNITED ARAB EMIRATES</span>
             </div>
           </div>
         </section>
 
-        {/* =================================================
-            OVERVIEW
-        ================================================= */}
+        {/* =====================================
+            MAIN WHITE CONTENT PANEL
+        ===================================== */}
 
-        <section
-          className="sd-overview"
-          id="sd-overview"
-          aria-labelledby="sd-overview-title"
-        >
-          <div className="sd-container">
+        <section className="sd-panel">
 
-            <div className="sd-section-label">
-              <span>01</span>
-              THE SERVICE
+          {/* INTRODUCTION GRID */}
+
+          <div className="sd-intro">
+
+            {/* Project Scope */}
+
+            <div className="sd-deliverables">
+              <span className="sd-section-label">
+                WHAT WE DELIVER
+              </span>
+
+              <h2>Project Scope</h2>
+
+              {deliverables.length > 0 ? (
+                <ul>
+                  {deliverables.slice(0, 7).map((item) => (
+                    <li key={item}>
+                      <Check size={14} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="sd-empty-text">
+                  Contact our team to discuss the scope of this service.
+                </p>
+              )}
             </div>
 
-            <div className="sd-overview__grid">
-              <h2 id="sd-overview-title">
-                Understanding the
-                <span> details that matter.</span>
+            {/* Service Overview */}
+
+            <div className="sd-overview">
+              <span className="sd-section-label">
+                SERVICE OVERVIEW
+              </span>
+
+              <h2>
+                Engineering Support
+                <span>Built Around Your Project.</span>
               </h2>
 
-              <div className="sd-overview__content">
+              <p>{service.description}</p>
+
+              {service.overview && (
                 <p>{service.overview}</p>
+              )}
 
-                <p>{service.description}</p>
-
-                <a href="#sd-scope" className="sd-inline-link">
-                  View scope of work
-                  <ArrowRight size={17} />
-                </a>
-              </div>
-            </div>
-
-            <div className="sd-overview__footer">
-              <span>PRECISION</span>
-              <i />
-              <span>CLARITY</span>
-              <i />
-              <span>COORDINATION</span>
-            </div>
-
-          </div>
-        </section>
-
-        {/* =================================================
-            SCOPE AND DELIVERABLES
-        ================================================= */}
-
-        <section
-          className="sd-scope"
-          id="sd-scope"
-          aria-labelledby="sd-scope-title"
-        >
-          <div className="sd-container">
-
-            <div className="sd-scope__heading">
-              <div>
-                <div className="sd-section-label">
-                  <span>02</span>
-                  SCOPE OF WORK
-                </div>
-
-                <h2 id="sd-scope-title">
-                  What this service can include<span>.</span>
-                </h2>
-              </div>
-
-              <p>
-                The final scope depends on the available project
-                information, agreed requirements and required
-                deliverables.
-              </p>
-            </div>
-
-            <div className="sd-scope__list">
-              {deliverables.map((deliverable, index) => (
-                <article
-                  className="sd-scope-item"
-                  key={deliverable}
-                >
-                  <span className="sd-scope-item__number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <h3>{deliverable}</h3>
-
-                  <ArrowUpRight
-                    className="sd-scope-item__arrow"
-                    size={20}
-                  />
-                </article>
-              ))}
-            </div>
-
-            <div className="sd-scope__note">
-              <span>i</span>
-              <p>
-                Final deliverables, file formats, revisions and
-                submission requirements should be confirmed in the
-                project quotation or agreed scope.
-              </p>
-            </div>
-
-          </div>
-        </section>
-
-        {/* =================================================
-            PROJECT INFORMATION
-        ================================================= */}
-
-        <section
-          className="sd-inputs"
-          aria-labelledby="sd-inputs-title"
-        >
-          <div className="sd-container sd-inputs__grid">
-
-            <div className="sd-inputs__heading">
-              <div className="sd-section-label">
-                <span>03</span>
-                PROJECT PREPARATION
-              </div>
-
-              <h2 id="sd-inputs-title">
-                Information that helps define the work.
-              </h2>
-
-              <p>
-                Providing current and coordinated project information
-                helps establish requirements, clarify assumptions and
-                identify outstanding questions.
-              </p>
-            </div>
-
-            <div className="sd-inputs__list">
-              {[
-                "Relevant structural drawings and project documents.",
-                "Project specifications and applicable requirements.",
-                "Required deliverables and submission formats.",
-                "Project schedule and agreed scope of work.",
-                "Available revisions and design clarifications.",
-              ].map((input, index) => (
-                <div className="sd-input-row" key={input}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{input}</p>
-                  <Check size={17} />
-                </div>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* =================================================
-            BENEFITS
-        ================================================= */}
-
-        <section
-          className="sd-benefits"
-          aria-labelledby="sd-benefits-title"
-        >
-          <div className="sd-container sd-benefits__grid">
-
-            <div className="sd-benefits__heading">
-              <div className="sd-section-label">
-                <span>04</span>
-                THE VALUE
-              </div>
-
-              <h2 id="sd-benefits-title">
-                Support for clearer
-                <span> project coordination.</span>
-              </h2>
-
-              <p>
-                Our service approach focuses on clear documentation
-                and agreed project requirements. The exact scope and
-                responsibilities are established for each project.
-              </p>
-            </div>
-
-            <div className="sd-benefits__list">
-              {benefits.map((benefit, index) => (
-                <article
-                  className="sd-benefit"
-                  key={benefit.title}
-                >
-                  <span className="sd-benefit__number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <div>
-                    <h3>{benefit.title}</h3>
-                    <p>{benefit.text}</p>
-                  </div>
-
-                  <ArrowUpRight size={19} />
-                </article>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* =================================================
-            RELATED SERVICES
-        ================================================= */}
-
-        <section
-          className="sd-related"
-          aria-labelledby="sd-related-title"
-        >
-          <div className="sd-container">
-
-            <div className="sd-related__heading">
-              <div>
-                <div className="sd-section-label">
-                  <span>05</span>
-                  EXPLORE MORE
-                </div>
-
-                <h2 id="sd-related-title">
-                  Other engineering services<span>.</span>
-                </h2>
-              </div>
-
-              <Link to="/services" className="sd-inline-link">
-                View all services
-                <ArrowUpRight size={17} />
+              <Link to="/contact" className="sd-text-link">
+                Discuss Your Requirements
+                <ArrowUpRight size={16} />
               </Link>
             </div>
 
-            <div className="sd-related__list">
-              {relatedServices.map((item) => (
-                <Link
-                  className="sd-related__item"
-                  to={`/services/${item.slug}`}
-                  key={item.slug}
-                >
-                  <span className="sd-related__number">
-                    {item.number}
-                  </span>
+            {/* Project Enquiry Card */}
 
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.subtitle}</p>
-                  </div>
-
-                  <ArrowUpRight size={21} />
-                </Link>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* =================================================
-            CTA
-        ================================================= */}
-
-        <section className="sd-cta" aria-labelledby="sd-cta-title">
-          <div className="sd-container">
-
-            <div className="sd-cta__topline">
-              PAMYLKA <span>/</span> ENGINEERING SERVICES
-            </div>
-
-            <div className="sd-cta__content">
-              <div>
-                <p className="sd-cta__eyebrow">
-                  LET'S DISCUSS YOUR PROJECT
-                </p>
-
-                <h2 id="sd-cta-title">
-                  Need support with
-                  <span> {service.title.toLowerCase()}?</span>
-                </h2>
-
-                <p className="sd-cta__description">
-                  Share your project requirements and available
-                  documentation to discuss the appropriate scope of work.
-                </p>
-              </div>
-
-              <Link to="/contact" className="sd-cta__button">
-                Request a Quote
+            <div className="sd-cta">
+              <div className="sd-cta__top">
+                <span>LET'S WORK TOGETHER</span>
                 <ArrowUpRight size={20} />
+              </div>
+
+              <h2>
+                Let's Bring Your
+                <span>Project to Life.</span>
+              </h2>
+
+              <p>
+                Tell us about your project requirements.
+                Our team is ready to discuss the right
+                engineering support for your needs.
+              </p>
+
+              <Link to="/contact">
+                Discuss Your Project
+                <ArrowRight size={15} />
               </Link>
             </div>
+          </div>
 
-            <div className="sd-cta__footer">
-              <span>{service.title}</span>
-              <span>ENGINEERING WITH CLARITY</span>
+          {/* =====================================
+              CAPABILITY IMAGE GRID
+          ===================================== */}
+
+          {capabilityItems.length > 0 && (
+            <div className="sd-capabilities">
+
+              <div className="sd-capabilities__heading">
+                <div>
+                  <span className="sd-section-label">
+                    OUR APPROACH
+                  </span>
+
+                  <h2>Engineering That Works Together.</h2>
+                </div>
+
+                <span className="sd-capabilities__count">
+                  {String(capabilityItems.length).padStart(2, "0")}{" "}
+                  <span>CAPABILITIES</span>
+                </span>
+              </div>
+
+              <div className="sd-capability-grid">
+                {capabilityItems.map((item, index) => (
+                  <article
+                    className="sd-capability"
+                    key={`${item.title}-${index}`}
+                  >
+                    <div className="sd-capability__image">
+                      <img
+                        src={capabilityImages[index]}
+                        alt={item.title}
+                        loading="lazy"
+                      />
+
+                      <span className="sd-capability__number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <div className="sd-capability__content">
+                      <h3>{item.title}</h3>
+
+                      <p>{item.text}</p>
+
+                      <span className="sd-capability__arrow">
+                        <ArrowUpRight size={16} />
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* =====================================
+              BOTTOM CTA
+          ===================================== */}
+
+          <div className="sd-bottom">
+            <div>
+              <span>HAVE A PROJECT IN MIND?</span>
+              <h2>Let's discuss your next project.</h2>
             </div>
 
+            <Link to="/contact">
+              Get in Touch
+              <MoveUpRight size={17} />
+            </Link>
           </div>
         </section>
-
       </main>
     </>
   );

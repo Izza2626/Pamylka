@@ -1,5 +1,12 @@
 
-import { ArrowRight, ArrowUpRight, Crosshair } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Crosshair,
+  DraftingCompass,
+  FileSpreadsheet,
+  Boxes,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 import "./ServicesHero.css";
@@ -10,34 +17,49 @@ const serviceHighlights = [
   "BIM Solutions",
 ];
 
+const MAIN_IMAGE =
+  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=85";
+
+const SECONDARY_IMAGE =
+  "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=85";
+
 function ServicesHero() {
   return (
     <section className="services-hero">
 
-      {/* BACKGROUND */}
+      {/* BACKGROUND — MATCHES HOME HERO */}
 
       <div className="services-hero__background" aria-hidden="true">
         <div className="services-hero__grid" />
-        <div className="services-hero__glow" />
-        <div className="services-hero__overlay" />
+        <div className="services-hero__background-glow" />
+
+        <div className="services-hero__technical-lines">
+          <span className="services-hero__line services-hero__line--one" />
+          <span className="services-hero__line services-hero__line--two" />
+          <span className="services-hero__line services-hero__line--three" />
+          <span className="services-hero__line services-hero__line--four" />
+        </div>
       </div>
 
-      <div className="services-hero__container">
+      <div className="services-hero__overlay" aria-hidden="true" />
+
+      <div className="container services-hero__container">
 
         {/* LEFT CONTENT */}
 
         <div className="services-hero__content">
 
           <div className="services-hero__eyebrow">
+            <span className="services-hero__eyebrow-line" />
             <Crosshair size={14} />
             <span>OUR ENGINEERING SERVICES</span>
           </div>
 
           <h1 className="services-hero__title">
             Engineering
-            <span> precision.</span>
+            <span>precision.</span>
             Built for
-            <span> construction.</span>
+            <span>construction.</span>
           </h1>
 
           <p className="services-hero__description">
@@ -67,87 +89,66 @@ function ServicesHero() {
 
         </div>
 
-        {/* RIGHT INFOGRAPHIC */}
+        {/* RIGHT IMAGE COLLAGE */}
 
-        <div className="services-hero__visual">
+        <div className="services-hero__visual" aria-label="Construction and engineering project imagery">
 
-          <div className="services-hero__infographic">
+          {/* Decorative orbit */}
 
-            {/* INFO HEADER */}
+          <div className="services-hero__orbit">
+            <span />
+          </div>
 
-            <div className="services-hero__info-header">
-              <div>
-                <span>STRUCTURAL ENGINEERING</span>
-                <strong>Precision in every detail</strong>
-              </div>
+          <div className="services-hero__orbit services-hero__orbit--secondary" />
 
-              <span className="services-hero__info-index">
-                01 / 03
-              </span>
+          <div className="services-hero__visual-glow" />
+
+          {/* Main image */}
+
+          <div className="services-hero__main-image">
+
+            <img
+              src={MAIN_IMAGE}
+              alt="Modern construction site with structural building work"
+              loading="lazy"
+            />
+
+            <div className="services-hero__image-overlay" />
+
+            <div className="services-hero__image-caption">
+              <span />
+              ENGINEERING & CONSTRUCTION
             </div>
 
-            {/* TECHNICAL ILLUSTRATION */}
+          </div>
 
-            <div className="services-hero__diagram">
+          {/* Secondary image */}
 
-              <div className="services-hero__diagram-grid" />
+          <div className="services-hero__secondary-image">
+            <img
+              src={SECONDARY_IMAGE}
+              alt="Architectural building design and construction"
+              loading="lazy"
+            />
 
-              <span className="services-hero__annotation services-hero__annotation--top">
-                SECTION A — A
-              </span>
+            <div className="services-hero__secondary-label">
+              PROJECT DETAILING
+            </div>
+          </div>
 
-              <span className="services-hero__annotation services-hero__annotation--side">
-                REINFORCEMENT DETAIL
-              </span>
 
+          {/* Service highlights */}
+
+          <div className="services-hero__highlights">
+            {serviceHighlights.map((service, index) => (
               <div
-                className="services-hero__structure"
-                role="img"
-                aria-label="Illustrative reinforced structural frame drawing"
+                className="services-hero__highlight"
+                key={service}
               >
-                <div className="services-hero__structure-frame" />
-
-                <div className="services-hero__structure-side services-hero__structure-side--left" />
-
-                <div className="services-hero__structure-side services-hero__structure-side--right" />
-
-                <div className="services-hero__structure-verticals">
-                  {Array.from({ length: 6 }).map((_, index) => (
-                    <span key={index} />
-                  ))}
-                </div>
-
-                <div className="services-hero__structure-horizontals">
-                  {Array.from({ length: 4 }).map((_, index) => (
-                    <span key={index} />
-                  ))}
-                </div>
-
-                <div className="services-hero__structure-base" />
+                <span>0{index + 1}</span>
+                <strong>{service}</strong>
               </div>
-
-              <span className="services-hero__diagram-label">
-                STRUCTURAL DETAILING
-              </span>
-
-              <span className="services-hero__diagram-marker" />
-
-            </div>
-
-            {/* THREE SERVICE HIGHLIGHTS */}
-
-            <div className="services-hero__highlights">
-              {serviceHighlights.map((service, index) => (
-                <div
-                  className="services-hero__highlight"
-                  key={service}
-                >
-                  <span>0{index + 1}</span>
-                  <strong>{service}</strong>
-                </div>
-              ))}
-            </div>
-
+            ))}
           </div>
 
         </div>

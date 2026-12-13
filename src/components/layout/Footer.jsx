@@ -1,138 +1,167 @@
 
-import {
-  ArrowRight,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import "./Footer.css";
 
 function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="footer">
+
+      {/* =========================================
+          BACKGROUND — MATCHING ABOUT HERO
+      ========================================= */}
+
+      <div className="footer__background" aria-hidden="true">
+        <div className="footer__grid" />
+
+        <div className="footer__background-glow" />
+
+        <div className="footer__technical-lines">
+          <span className="footer__technical-line footer__technical-line--one" />
+          <span className="footer__technical-line footer__technical-line--two" />
+          <span className="footer__technical-line footer__technical-line--three" />
+          <span className="footer__technical-line footer__technical-line--four" />
+        </div>
+      </div>
+
+      <div className="footer__overlay" aria-hidden="true" />
+
+      {/* =========================================
+          MAIN FOOTER CONTENT
+      ========================================= */}
+
       <div className="footer__main">
         <div className="footer__container">
 
-          {/* Company */}
+          {/* Company Information */}
+
           <div className="footer__company">
-            <Link
-              to="/"
-              className="footer__brand"
-              aria-label="PAMYLKA Engineering Services Home"
-            >
+
+            <Link to="/" className="footer__brand">
               <img
                 src="/images/brand/pamylka-logo-horizontal-white.svg"
                 alt="PAMYLKA Engineering Services"
                 className="footer__logo"
-                width="230"
-                loading="lazy"
               />
             </Link>
 
             <p className="footer__description">
-              Dubai-based engineering detailing services focused on
-              precision rebar detailing, BBS, estimation, GA drawings
-              and BIM-integrated technical documentation.
+              PAMYLKA Engineering Services delivers accurate
+              reinforcement detailing, bar bending schedules,
+              and engineering solutions that support efficient
+              construction coordination.
             </p>
 
             <Link to="/contact" className="footer__cta">
-              Request a Quote
-              <ArrowRight size={16} strokeWidth={2} />
+              Let's Discuss Your Project
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
+
           </div>
 
-          {/* Navigation */}
-          <div className="footer__column">
-            <h3 className="footer__heading">Company</h3>
+          {/* Company Links */}
 
-            <nav className="footer__links">
-              <Link to="/about">About PAMYLKA</Link>
-              <Link to="/services">Our Services</Link>
-              <Link to="/projects">Projects</Link>
+          <div className="footer__column">
+
+            <h3 className="footer__heading">
+              Company
+            </h3>
+
+            <div className="footer__links">
+              <Link to="/">Home</Link>
+              <Link to="/about">About Us</Link>
+              <Link to="/services">Services</Link>
+              {/* <Link to="/projects">Projects</Link> */}
               <Link to="/industries">Industries</Link>
               <Link to="/contact">Contact</Link>
-            </nav>
+            </div>
+
           </div>
 
-          {/* Services */}
-          <div className="footer__column">
-            <h3 className="footer__heading">Services</h3>
+          {/* Services Links */}
 
-            <nav className="footer__links">
-              <Link to="/services#rebar-detailing">
+          <div className="footer__column">
+
+            <h3 className="footer__heading">
+              Our Services
+            </h3>
+
+            <div className="footer__links">
+              <Link to="/services/rebar-detailing">
                 Rebar Detailing
               </Link>
 
-              <Link to="/services#bbs">
-                Bar Bending Schedules
+              <Link to="/services/bar-bending-schedule">
+                Bar Bending Schedule
               </Link>
 
-              <Link to="/services#rebar-estimation">
+              <Link to="/services/rebar-estimation">
                 Rebar Estimation
               </Link>
 
-              <Link to="/services#ga-drawings">
+              <Link to="/services/ga-drawings">
                 GA Drawings
               </Link>
 
-              <Link to="/services#bim-detailing">
+              <Link to="/services/bim-integrated-detailing">
                 BIM-Integrated Detailing
               </Link>
-            </nav>
+
+              <Link to="/services/site-support">
+                Site Support
+              </Link>
+            </div>
+
           </div>
 
-          {/* Contact */}
-          <div className="footer__column footer__contact">
-            <h3 className="footer__heading">Contact</h3>
+          {/* Contact Information */}
+
+          <div className="footer__column">
+
+            <h3 className="footer__heading">
+              Get in Touch
+            </h3>
 
             <div className="footer__contact-list">
-
-              <div className="footer__contact-item">
-                <MapPin size={18} strokeWidth={1.7} />
-
-                <span>
-                  Dubai, United Arab Emirates
-                </span>
-              </div>
 
               <a
                 href="mailto:info@pamylka.com"
                 className="footer__contact-item"
               >
-                <Mail size={18} strokeWidth={1.7} />
-
-                <span>
-                  info@pamylka.com
-                </span>
+                <Mail size={17} aria-hidden="true" />
+                <span>info@pamylka.com</span>
               </a>
 
               <a
                 href="tel:+971000000000"
                 className="footer__contact-item"
               >
-                <Phone size={18} strokeWidth={1.7} />
-
-                <span>
-                  +971 XX XXX XXXX
-                </span>
+                <Phone size={17} aria-hidden="true" />
+                <span>+971 XX XXX XXXX</span>
               </a>
 
+              <div className="footer__contact-item">
+                <MapPin size={17} aria-hidden="true" />
+                <span>Dubai, United Arab Emirates</span>
+              </div>
+
             </div>
+
           </div>
 
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* =========================================
+          BOTTOM FOOTER
+      ========================================= */}
+
       <div className="footer__bottom">
         <div className="footer__bottom-container">
 
           <p className="footer__copyright">
-            © {currentYear} PAMYLKA Engineering Services.
+            © {new Date().getFullYear()} PAMYLKA Engineering Services.
             All rights reserved.
           </p>
 
@@ -148,6 +177,7 @@ function Footer() {
 
         </div>
       </div>
+
     </footer>
   );
 }
